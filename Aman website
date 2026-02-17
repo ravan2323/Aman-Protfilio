@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMAN | Cinematic Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Montserrat',sans-serif;
+}
+
+body{
+  background:#0a0a0f;
+  color:white;
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+
+/* Smooth Scroll */
+html{
+  scroll-behavior:smooth;
+}
+
+/* Sections */
+section{
+  min-height:100vh;
+  padding:100px 10%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+/* Hero */
+.hero{
+  position:relative;
+  background:linear-gradient(180deg,#0a0a0f 0%, #111126 100%);
+}
+
+.hero h1{
+  font-size:80px;
+  font-weight:900;
+  letter-spacing:4px;
+  opacity:0;
+  transform:translateY(40px);
+  animation:fadeUp 1.5s ease forwards;
+}
+
+.hero h3{
+  font-weight:300;
+  margin-top:20px;
+  opacity:0;
+  animation:fadeUp 1.8s ease forwards;
+}
+
+.hero p{
+  margin-top:20px;
+  max-width:600px;
+  color:#aaa;
+  opacity:0;
+  animation:fadeUp 2s ease forwards;
+}
+
+.btn{
+  display:inline-block;
+  padding:14px 35px;
+  margin-top:30px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:500;
+  transition:0.4s;
+  border:1px solid #6c5ce7;
+  color:white;
+}
+
+.btn:hover{
+  background:#6c5ce7;
+  box-shadow:0 0 20px #6c5ce7;
+}
+
+/* Scroll Reveal */
+.reveal{
+  opacity:0;
+  transform:translateY(80px);
+  transition:all 1s ease;
+}
+
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Cards */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  padding:30px;
+  border-radius:20px;
+  transition:0.5s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 20px 40px rgba(108,92,231,0.3);
+}
+
+/* Parallax */
+.parallax{
+  background:url('https://images.unsplash.com/photo-1511379938547-c1f69419868d') center/cover fixed;
+  text-align:center;
+}
+
+.parallax h2{
+  font-size:50px;
+  background:rgba(0,0,0,0.6);
+  padding:20px;
+  border-radius:10px;
+}
+
+/* Footer */
+footer{
+  padding:40px;
+  text-align:center;
+  background:#111;
+  color:#666;
+}
+
+/* Animations */
+@keyframes fadeUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media(max-width:768px){
+  .hero h1{
+    font-size:45px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>AMAN</h1>
+  <h3>Music Producer | Rapper | Songwriter | Composer</h3>
+  <p>Delhi-based independent artist blending emotional storytelling with commercial sound design. I create sonic experiences that connect, convert and stay.</p>
+  <a href="#music" class="btn">🎧 Explore Music</a>
+</section>
+
+<!-- ABOUT -->
+<section class="reveal">
+  <h2>Who Is Aman?</h2>
+  <p>I’m a Delhi-based music producer and rapper with 3+ years of experience in composing, writing and producing original music.</p>
+  <p>From emotional rap to commercial brand-ready sound, my music blends depth with modern production.</p>
+</section>
+
+<!-- PARALLAX BREAK -->
+<section class="parallax">
+  <h2>Music Is Not Just Heard — It’s Felt</h2>
+</section>
+
+<!-- RELEASED MUSIC -->
+<section id="music" class="reveal">
+  <h2>Released Songs</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Song Title</h3>
+      <p>Genre: Emotional Rap</p>
+      <p>Key: D Minor | BPM: 92</p>
+      <p>This track reflects ambition and silent hustle.</p>
+      <a href="#" class="btn">Spotify</a>
+    </div>
+
+    <div class="card">
+      <h3>Song Title</h3>
+      <p>Genre: Commercial</p>
+      <p>Key: A Minor | BPM: 105</p>
+      <p>A high-energy track designed for brand engagement.</p>
+      <a href="#" class="btn">YouTube</a>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="reveal">
+  <h2>Official Music Videos</h2>
+  <div class="grid">
+    <div class="card">
+      <iframe width="100%" height="200" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- UNRELEASED -->
+<section class="reveal">
+  <h2>Private Preview – Upcoming Projects</h2>
+  <div class="card">
+    <audio controls>
+      <source src="your-snippet.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="reveal">
+  <h2>Let’s Create Something Powerful</h2>
+  <a href="mailto:yourmail@email.com" class="btn">Book Collaboration</a>
+</section>
+
+<footer>
+  AMAN © 2026 | Music With Meaning. Sound With Vision.
+</footer>
+
+<script>
+window.addEventListener('scroll', function() {
+  const reveals = document.querySelectorAll('.reveal');
+  for (let i = 0; i < reveals.length; i++) {
+    const windowHeight = window.innerHeight;
+    const elementTop = reveals[i].getBoundingClientRect().top;
+    const elementVisible = 150;
+    if (elementTop < windowHeight - elementVisible) {
+      reveals[i].classList.add('active');
+    }
+  }
+});
+</script>
+
+</body>
+</html>
